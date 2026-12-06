@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WABE 01 – Containerized RO für Al-Mawasi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap');
+:root{--bg:#0a0a0a;--panel:#121212;--gold:#d4af37;--muted:#b8b2a1;--line:#393326;--white:#eee9dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.6 Georgia,serif}
+main{max-width:1120px;margin:auto;padding:28px 22px 80px}
+header{border-bottom:1px solid var(--line);padding:22px 0 34px}
+.kicker,.mono,small,.tag{font-family:'DM Mono',monospace;letter-spacing:.04em}
+.kicker{color:var(--gold);font-size:.78rem;text-transform:uppercase}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(3rem,8vw,6.6rem);max-width:900px;margin:22px 0}
+h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 20px;color:var(--gold)}
+h3{font-size:1.5rem;color:var(--gold);margin:0 0 10px}
+p{max-width:78ch}.lede{font-size:1.3rem;color:#d9d2c2;max-width:780px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font:12px 'DM Mono',monospace}
+.tag{border:1px solid var(--line);padding:5px 9px;color:var(--gold)}
+section{padding:58px 0;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:4px}
+.big{font:clamp(2rem,5vw,3.2rem) Fraunces,serif;color:var(--gold)}
+.muted{color:var(--muted)}.warning{border-left:3px solid var(--gold);padding:12px 16px;background:#17140d}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:stretch}
+.step{border:1px solid var(--line);padding:16px;background:#101010;min-height:130px}
+.arrow{color:var(--gold);font:24px 'DM Mono';display:block}
+table{width:100%;border-collapse:collapse;font-size:.94rem;margin:18px 0}
+th,td{text-align:left;vertical-align:top;padding:13px;border-bottom:1px solid var(--line)}
+th{color:var(--gold);font:12px 'DM Mono';text-transform:uppercase}
+td strong{color:var(--gold)}
+label{display:block;color:var(--muted);font:12px 'DM Mono';margin:15px 0 6px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+input[type=number]{background:#090909;color:var(--white);border:1px solid var(--line);padding:9px;width:100%;font:16px 'DM Mono'}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.outputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:22px}
+.output{padding:15px;background:#17140d;border:1px solid var(--line)}
+.output b{display:block;color:var(--gold);font:2rem Fraunces}
+.formula{padding:16px;border:1px dashed var(--gold);font:14px 'DM Mono';overflow-wrap:anywhere}
+.map{background:#121820;border:1px solid var(--line);padding:18px}
+.map svg{width:100%;height:auto;display:block;background:#101a20}
+.map text{font:14px 'DM Mono';fill:#eee9dc}.map .gold{fill:#d4af37}
+details{border-bottom:1px solid var(--line);padding:13px 0}summary{cursor:pointer;color:var(--gold)}
+footer{padding:35px 0;color:var(--muted);font-size:.9rem}
+a{color:var(--gold)}
+@media print{body{background:#fff;color:#111;font-size:10pt}main{max-width:none;padding:0 10mm}header,section{break-inside:avoid}h1,h2,h3,.big,summary,th,td strong{color:#5d4710} .card,.step,.output,.map,.warning{background:#fff;border-color:#aaa;color:#111} .muted,.lede{color:#333}input{display:none}section{padding:22px 0}a{color:#111;text-decoration:none}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="kicker">WABE 01 · FORSCHUNGSBERICHT · REV. 02 FINAL</div>
+<h1>Wasser ist da,<br><em>Energie fehlt.</em></h1>
+<p class="lede">Containerized Reverse Osmosis für Al-Mawasi / Morgengrauen M25. Rohwasser – Meer, Brackwasser, Leitungen – ist vorhanden. Entscheidend sind verlässliche Energie, Wartung, Qualitätskontrolle und Verteilung.</p>
+<div class="meta"><span class="tag">GOLD AUF SCHWARZ</span><span>VORLÄUFIG · EXTERN PRÜFBAR</span><span>KEIN BAU OHNE MESSWERTE</span></div>
+</header>
+
+<section>
+<div class="grid">
+<div class="card"><div class="big">50 m³</div><strong>Trinkwasser pro Tag</strong><p class="muted">Pilot-Auslegungsziel, nicht garantierte Anlagenleistung.</p></div>
+<div class="card"><div class="big">3.333</div><strong>Personen rechnerisch</strong><p class="muted">Bei 15 Litern pro Person und Tag; Sphere-Planungswert, keine vollständige Wasserversorgung.</p></div>
+<div class="card"><div class="big">TCO</div><strong>vor Vision</strong><p class="muted">Vollkosten am Hahn statt isolierter Produktionskosten.</p></div>
+</div>
+</section>
+
+<section><h2>Systemskizze · 50-m³-Pilot</h2>
+<div class="flow">
+<div class="step"><h3>Q · Rohwasser</h3><p>Meer: ca. 35.000 ppm<br>Brackwasser: ca. 2–10k ppm<br>Brunnen / vorhandene Leitung</p></div>
+<div class="step"><span class="arrow">→</span><h3>A · Wasserzentrale</h3><p>Vorfilter · SDI-Zielwert prüfen · RO · Nachbehandlung · Qualitätskontrolle · Solemanagement</p></div>
+<div class="step"><span class="arrow">→</span><h3>B · Speicher & Verteilung</h3><p>2 × 25 m³ HDPE · Zapfstellen · Reserve · Leckage-Monitoring</p></div>
+<div class="step"><span class="arrow">→</span><h3>C · Letzte 200 m</h3><p>Containertransport · Kran · Zufahrt · sichere Aufstellung · HS-Code und Genehmigung vorab klären</p></div>
+</div>
+<p class="warning">Hybridversorgung: PV + verfügbare Netzenergie + Generator. Batterie erst nach gemessenem Lastprofil dimensionieren. Konzentrat nicht in Boden oder Küstengewässer einleiten, bevor Umwelt- und Genehmigungsprüfung erfolgt ist. Betrieb und Wartung sind Pflichtbestandteile.</p>
+</section>
+
+<section><h2>Anlagenvergleich</h2><p class="muted">Die Angaben unten sind die im gelieferten Datensatz aufgeführten Konfigurationen. Sie sind keine Beschaffungsfreigabe. Datenblätter, Lieferfähigkeit, Referenzbetrieb und unabhängige Leistungsnachweise müssen vor Ort bzw. beim Hersteller verifiziert werden.</p>
+<table><thead><tr><th>Konfiguration</th><th>Kapazität / Energie</th><th>Bauform</th><th>Einordnung</th></tr></thead><tbody>
+<tr><td><strong>QILEE QL-SWRO-50</strong><br>Meerwasser · AG-SWRO-8040HR · angegebener Salzrückhalt 99,8% · Recovery 35–45%</td><td>50 m³/Tag<br>2,8–3,4 kWh/m³</td><td>40 ft High Cube<br>12–14 t (Angabe im Datensatz)</td><td>+ Für Meerwasser ausgelegt<br>− Hochdruck 55–65 bar; Soleanteil und Energiebedarf relevant<br>− ERD/Pumpe und Vorbehandlung wartungskritisch</td></tr>
+<tr><td><strong>QILEE QL-BWRO-10</strong><br>Brackwasser · BW30 · angegebener TDS-Rückhalt &gt;98% · Recovery 60–75%</td><td>5 m³/h = 100 m³/Tag bei 20 h<br>0,8–1,8 kWh/m³, abhängig von Rohwasser</td><td>20–40 ft je nach Ausbaustufe</td><td>+ Geringerer Energiebedarf als SWRO<br>− Nur bei geeignetem Brunnen und nach Laboranalyse<br>− Nitrat, Keime und weitere Stoffe können Zusatzstufen erfordern</td></tr>
+<tr><td><strong>FENIGAL BWC200</strong><br>BWRO · Low Energy</td><td>10 m³/h = 240 m³/Tag<br>1,56 kWh/m³ (Datensatz)</td><td>20 ft<br>30 kWp PV als Referenzangabe</td><td>+ Genannte UNOPS-Referenz zur Prüfung<br>− Kein Meerwasserbetrieb<br>− 30 kWp sind nicht automatisch ausreichend für 24-h-Betrieb oder 200+ m³/Tag</td></tr>
+</tbody></table>
+<div class="warning"><strong>Wichtige Trennung:</strong> SWRO ≠ BWRO. Eine Brackwasseranlage darf nicht einfach an Meerwasser angeschlossen werden. Druckstufen, Werkstoffe, Vorbehandlung, Membranen und Solemanagement unterscheiden sich.</div>
+</section>
+
+<section><h2>Feldlage · Datenpunkte im Bericht</h2>
+<div class="grid">
+<div class="card"><h3>Al-Bassa SWRO</h3><div class="big">1.455 m³/d</div><p>CMWU-Monatsbericht Juni 2026 laut bereitgestelltem Datensatz; Generatorbetrieb angegeben.</p></div>
+<div class="card"><h3>42 Anlagen gesamt</h3><div class="big">2 SW + 40 BW</div><p>CMWU-Angabe Juni 2026. Bestehende Anlagen und Wartungsnetz zuerst kartieren.</p></div>
+<div class="card"><h3>Southern Gaza SWRO</h3><div class="big">11.206 m³/d</div><p>Aggregierte Kapazitätsangabe im Datensatz; Einzelstandort nicht georeferenziert.</p></div>
+<div class="card"><h3>Emirati Plant / Leitung</h3><div class="big">4.907 m³/d</div><p>Datensatz nennt eine 6,7-km-Leitung nach Al-Mawasi; genaue Trasse und Betriebswerte vor Planung bestätigen.</p></div>
+<div class="card"><h3>Mobile Khuz'a</h3><div class="big">120 m³/d</div><p>Mobile RO-Anlage laut OCHA-Angabe im Datensatz; Logistik und Verteilung bleiben entscheidend.</p></div>
+<div class="card"><h3>Wassertransport</h3><div class="big">20 USD/m³</div><p>Abgeleitet aus 40.000 USD/Tag für 2 Mio. Liter/Tag Mehrkosten einer Ersatzroute. Kein allgemeiner Marktpreis.</p></div>
+</div>
+</section>
+
+<section><h2>Interaktiver Energierrechner</h2><p class="muted">Ändere die Werte. Die Formeln bleiben sichtbar. Die Rechnung ist eine überschlägige PV-Auslegung, keine elektrische Detailplanung.</p>
+<div class="calc">
+<div><label for="vol">Tagesleistung · m³/Tag</label><input id="vol" type="number" min="1" max="1000" value="50">
+<label for="spec">Spezifischer Energiebedarf · kWh/m³</label><input id="spec" type="number" min=".2" max="12" step=".01" value="1.56">
+<label for="sun">Einstrahlung · kWh/m²/Tag</label><input id="sun" type="number" min="1" max="9" step=".01" value="5.31">
+<label for="pr">Performance Ratio · 0,60–0,85</label><input id="pr" type="number" min=".3" max=".95" step=".01" value=".75">
+<label for="night">Autonomie / Nachtanteil · Stunden</label><input id="night" type="number" min="0" max="24" value="8"></div>
+<div><div class="formula">Tagesenergie = m³/Tag × kWh/m³<br>PV-kWp = Tagesenergie ÷ (Einstrahlung × PR)<br>PV-Fläche ≈ kWp × 5,2 m²/kWp (Planungsannahme)<br>Batterie-Nutzenergie ≈ mittlere Last × Stunden</div><p class="muted">Batterieauslegung muss zusätzlich Entladetiefe, Wechselrichter, Temperatur, Alterung, Spitzenlast und tatsächliches Lastprofil berücksichtigen.</p></div>
+</div>
+<div class="outputs">
+<div class="output"><span class="muted">Tagesenergie</span><b id="kwh">78,0</b><small>kWh/Tag</small></div>
+<div class="output"><span class="muted">PV rechnerisch</span><b id="kwp">19,6</b><small>kWp</small></div>
+<div class="output"><span class="muted">Modulfläche</span><b id="area">102</b><small>m² · grob</small></div>
+<div class="output"><span class="muted">Nachtenergie</span><b id="batt">26,0</b><small>kWh · idealisiert</small></div>
+</div>
+<p id="check" class="formula" aria-live="polite">50 × 1,56 = 78 kWh/Tag; 78 ÷ (5,31 × 0,75) = 19,6 kWp.</p>
+</section>
+
+<section><h2>Karte · bekannte Georeferenz</h2>
+<p>Die einzige Koordinate im bereitgestellten Datensatz wird als einzelner Näherungspunkt dargestellt. Die 6,7-km-Pipeline ist hier ausdrücklich <strong>nicht</strong> als exakte Linie eingezeichnet: Start, Verlauf und Endpunkt sind nicht ausreichend georeferenziert. Al-Mawasi, Al-Bassa und weitere Anlagen bleiben „nicht auf der Karte“, bis belastbare Koordinaten vorliegen.</p>
+<div class="map"><svg viewBox="0 0 800 360" role="img" aria-label="Schematische Karte mit einem ungefähren Orts-Pin für Rafah; keine Pipeline-Trasse">
+<rect width="800" height="360" fill="#12212a"/><path d="M0 0H330 Q310 70 350 120 Q370 180 335 230 Q320 285 355 360H0Z" fill="#b9a77d" opacity=".8"/>
+<path d="M330 0 Q310 70 350 120 Q370 180 335 230 Q320 285 355 360" stroke="#d4af37" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
+<text x="35" y="45" class="gold">SINAI / ÄGYPTEN</text><text x="520" y="45">MITTELMEER</text>
+<circle cx="310" cy="260" r="8" fill="#d4af37"/><circle cx="310" cy="260" r="18" stroke="#d4af37" fill="none"/>
+<text x="335" y="255" class="gold">Rafah · Näherungspunkt</text><text x="335" y="278">31.26209, 34.23592</text>
+<text x="400" y="330" fill="#b8b2a1">Schematisch · keine Navigationskarte · keine Leitungstrasse</text>
+</svg><p class="muted mono">AL-MAWASI · ZIELGEBIET: NICHT GEOREFERENZIERT<br>AL-BASSA SWRO · NICHT GEOREFERENZIERT<br>EMIRATI PIPELINE · 6,7 KM LAUT DATENSATZ, TRASSE NICHT EINGEZEICHNET</p></div>
+</section>
+
+<section><h2>Letzte 200 m · Logistikprüfung</h2>
+<ul>
+<li>Containergewicht und Schwerpunkt aus verbindlichem Hersteller-Datenblatt; Kran nach tatsächlichem Radius und Traglastkurve auswählen, nicht nach pauschaler „60-t-Klasse“.</li>
+<li>Zufahrtsbreite, Durchfahrtshöhe, Kurvenradien, Bodenpressung und Brücken-/Achslasten vor Transport vermessen.</li>
+<li>Einfuhrklassifizierung und Dual-Use-Genehmigung vor Bestellung schriftlich klären. Keine Umdeklaration zur Umgehung von Kontrollen.</li>
+<li>Zapfstellenstandort, Landzugang, Entwässerung, Barrierefreiheit, Sicherheit und faire Verteilung mit lokaler Gemeinschaft abstimmen.</li>
+<li>Rohwasser- und Produktwasserlabor, Chlorung/Desinfektion, Probenahmeplan und unabhängige QC festlegen. WHO-Grenzwerte und lokale Vorgaben maßgeblich.</li>
+</ul>
+</section>
+
+<section><h2>Ehrliche TCO-Korrektur</h2>
+<div class="warning"><strong>Nicht belastbar:</strong> „RO kostet 0,75 USD/m³, Trucking 20 USD/m³ – Faktor 26 gespart.“ Das ignoriert Investition, Vorbehandlung, Energie, Personal, Ersatzteile, Membranwechsel, Stillstand, Soleentsorgung und letzte Verteilung.</div>
+<table><thead><tr><th>Kostenposition</th><th>Arbeitsbereich aus bereitgestelltem Datensatz</th><th>Was vor Ort fehlt</th></tr></thead><tbody>
+<tr><td>RO-Container CAPEX</td><td>60–90 Tsd. USD</td><td>Verbindliche Angebote, Fracht, Zoll, Installation</td></tr>
+<tr><td>PV-Hybrid 90 kWp + 250 kWh Batterie</td><td>80–110 Tsd. USD</td><td>Lastprofil, Wechselrichter, Schutz, Ersatzteile, Diebstahlschutz</td></tr>
+<tr><td>Energie-OPEX</td><td>1,5–2,5 USD/m³</td><td>Dieselpreis, Netzverfügbarkeit, reale kWh/m³</td></tr>
+<tr><td>Filter, Membranen, Chemie</td><td>0,5–1,0 USD/m³</td><td>Rohwasseranalyse, Wechselintervalle, Lieferkette</td></tr>
+<tr><td>Personal & Training</td><td>0,8–1,2 USD/m³</td><td>Schichtmodell, lokale Löhne, Ausfallvertretung</td></tr>
+<tr><td>Sole & Verteilung</td><td>0,4–0,8 USD/m³</td><td>Entsorgungsweg, Speicher, Zapfstellen, Transport</td></tr>
+<tr><td><strong>Vollkosten am Hahn</strong></td><td><strong>3,5–6,5 USD/m³</strong></td><td>Nur eine Hypothese bis zur belastbaren TCO-Kalkulation</td></tr>
+</tbody></table>
+<p>Ein Vergleich mit 20 USD/m³ ist nur zulässig, wenn Zeitraum, Wassermenge, Qualität, Lieferpunkt und enthaltene Kosten identisch sind. Die Amortisation lässt sich daher derzeit nicht seriös als 6–12 Monate bestätigen.</p>
+</section>
+
+<section><h2>Prüfplan · vor jeder Beschaffung</h2>
+<ol>
+<li><strong>Rohwasser:</strong> TDS/Leitfähigkeit, Temperatur, Trübung/SDI, Bor, Nitrat, Arsen, Keime und relevante Ionen im Labor messen.</li>
+<li><strong>Quelle:</strong> Brunnen-Ergiebigkeit mit Pumpversuch (z. B. 72 h, fachlich angepasst) und saisonaler Schwankung prüfen.</li>
+<li><strong>Energie:</strong> 7–14 Tage Last- und Verfügbarkeitsprofil; Anlaufströme und kritische Verbraucher erfassen.</li>
+<li><strong>Standort:</strong> Vermessung, Geotechnik, Zugang, Hochwasser-/Sturmrisiko, Sicherheits- und Umweltprüfung.</li>
+<li><strong>Betrieb:</strong> Betreiber benennen, Schulung, Chemikalien, Ersatzmembranen, Pumpenservice und QC-Finanzierung sichern.</li>
+<li><strong>Verteilung:</strong> Speicher, Zapfstellen, Öffnungszeiten, Zugang für vulnerable Gruppen und Rückmeldesystem planen.</li>
+</ol>
+</section>
+
+<section><h2>Quellen- und Prüfstatus</h2>
+<p><strong>Quellen im gelieferten Datensatz:</strong> CMWU Monthly Report June 2026; UNICEF WASH Update May 2026; QILEE QL-SWRO-50 und QL-BWRO-10 Datenblätter; FENIGAL BWC200 Spezifikation; Forenwater Energiebandbreiten; Sphere Handbook (15 L/Person/Tag).</p>
+<p class="warning">Diese HTML-Fassung strukturiert und rechnet die von dir bereitgestellten Angaben nach. Die Originaldokumente wurden in diesem Arbeitsschritt nicht unabhängig geöffnet oder verifiziert. Insbesondere die 2026er Feldwerte, Herstellerdaten, Kostenbereiche, Geokoordinate und Einfuhrbedingungen sind deshalb als <strong>zu verifizieren</strong> gekennzeichnet. Keine Bau-, Beschaffungs- oder medizinische Freigabe.</p>
+<p><strong>Leitsatz:</strong> Nicht die größte Vision zuerst bauen. Die erste funktionierende Lösung so gut bauen, dass sie sich vervielfältigen lässt.</p>
+</section>
+<footer>WABE 01 · Morgengrauen M25 · Rev. 02 FINAL · Vorläufiger Forschungsbericht<br>Gold #D4AF37 auf Schwarz #0A0A0A · Rechner lokal im Browser · Druck über die Browserfunktion (Strg+P / Cmd+P), kein eigener Druck-Button.</footer>
+</main>
+<script>
+const ids=['vol','spec','sun','pr','night'];const el=id=>document.getElementById(id);
+function fmt(n,d=1){return n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function calc(){
+ let v=Math.max(0,+el('vol').value||0),s=Math.max(.01,+el('spec').value||0),sun=Math.max(.01,+el('sun').value||0),pr=Math.max(.01,+el('pr').value||0),h=Math.min(24,Math.max(0,+el('night').value||0));
+ let e=v*s,p=e/(sun*pr),a=p*5.2,b=e/24*h;
+ el('kwh').textContent=fmt(e);el('kwp').textContent=fmt(p);el('area').textContent=fmt(a,0);el('batt').textContent=fmt(b);
+ el('check').textContent=`${fmt(v)} × ${fmt(s,2)} = ${fmt(e)} kWh/Tag; ${fmt(e)} ÷ (${fmt(sun,2)} × ${fmt(pr,2)}) = ${fmt(p)} kWp. Nachtenergie idealisiert: ${fmt(b)} kWh vor Batterie- und Wechselrichterverlusten.`;
+}
+ids.forEach(id=>el(id).addEventListener('input',calc));calc();
+</script>
+</body></html>

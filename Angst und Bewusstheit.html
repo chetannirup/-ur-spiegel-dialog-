@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>Paradies 2.0 · Der Spiegel zwischen Angst und Bewusstheit</title>
+
+<style>
+:root {
+  --bg: #07111f;
+  --panel: #0d1b2b;
+  --gold: #e8c67a;
+  --gold2: #b98a3b;
+  --text: #f4efe4;
+  --muted: #b9c1cb;
+  --line: rgba(232,198,122,.34);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: radial-gradient(
+    ellipse at 50% 0%, #172b43 0, #07111f 48rem
+  );
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.65;
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 36px));
+  margin: auto;
+}
+
+.hero {
+  padding: 28px 0 42px;
+  text-align: center;
+}
+
+.eyebrow {
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-size: .76rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  font-weight: 400;
+  letter-spacing: .09em;
+  line-height: 1.05;
+  margin: 12px 0;
+  color: #f5d89a;
+  text-shadow: 0 0 35px #b98a3b55;
+}
+
+.subtitle {
+  font-size: clamp(1.05rem, 2.4vw, 1.45rem);
+  color: #e9dfcc;
+  max-width: 760px;
+  margin: 0 auto 24px;
+}
+
+.image-frame {
+  border: 1px solid var(--line);
+  padding: 8px;
+  background: #050b13;
+  box-shadow: 0 24px 80px #0009;
+  border-radius: 4px;
+}
+
+.image-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.section {
+  padding: 46px 0;
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 4vw, 2.45rem);
+  font-weight: 400;
+  color: var(--gold);
+}
+
+h3 {
+  color: #f2d89f;
+  font-weight: 400;
+}
+
+p { margin: .65rem 0; }
+
+.lead {
+  font-size: 1.16rem;
+  color: #eee6d8;
+  max-width: 900px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.panel {
+  background: linear-gradient(145deg, #102238, #0a1523);
+  border: 1px solid var(--line);
+  padding: 22px;
+  border-radius: 8px;
+}
+
+.panel.dark {
+  background: linear-gradient(145deg, #1b2029, #0b1420);
+}
+
+.panel.light {
+  background: linear-gradient(145deg, #18334a, #0d1b2b);
+}
+
+.flow {
+  font-size: 1.05rem;
+  color: #f3dfb4;
+}
+
+.flow span { color: var(--gold); }
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--gold);
+  font-weight: 400;
+  background: #17283a;
+}
+
+td { background: #0b1725; }
+
+.questions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.question {
+  padding: 15px 17px;
+  border-left: 2px solid var(--gold2);
+  background: #0c1a29;
+}
+
+.callout {
+  border: 1px solid var(--line);
+  padding: 25px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at center, #1a2c3c, #0a1421 70%
+  );
+  margin: 26px 0;
+}
+
+.callout strong {
+  display: block;
+  color: #f1d18c;
+  font-size: clamp(1.15rem, 2.6vw, 1.65rem);
+  font-weight: 400;
+}
+
+.small {
+  font: .9rem/1.65 system-ui, sans-serif;
+  color: var(--muted);
+}
+
+.footer {
+  text-align: center;
+  padding: 34px 0 48px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+.gold { color: var(--gold); }
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #02050cee;
+  padding: 3vh 3vw;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+.modal.open { display: flex; }
+
+.modal img {
+  max-width: 96vw;
+  max-height: 94vh;
+  object-fit: contain;
+}
+
+.close {
+  position: fixed;
+  top: 14px;
+  right: 20px;
+  color: white;
+  font: 2rem system-ui, sans-serif;
+}
+
+@media(max-width:720px) {
+  .columns, .questions {
+    grid-template-columns: 1fr;
+  }
+  .section { padding: 34px 0; }
+  .panel { padding: 18px; }
+  .wrap { width: calc(100% - 24px); }
+}
+
+@media print {
+  body { background: white; color: #111; }
+  h2, h3, .gold { color: #76551c; }
+  .panel, td, .callout {
+    background: white;
+    color: #111;
+    border-color: #aaa;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero wrap">
+
+  <div class="eyebrow">
+    Ein Spiegel · Zwei mögliche Richtungen
+  </div>
+
+  <h1>PARADIES 2.0</h1>
+
+  <p class="subtitle">
+    Nicht Angst als Betriebssystem,
+    sondern Bewusstheit als Orientierung
+  </p>
+
+  <figure class="image-frame">
+    <img
+      id="mainImage"
+      src="https://chetannirup.github.io/-ur-spiegel-dialog-/oh-oh-chat-darf-es-nicht-einmal-visualisiert-zeige.webp"
+      alt="Paradies 2.0: Kontrolle und Angst links,
+      Bewusstheit, Selbstbestimmung und Würde rechts."
+    >
+  </figure>
+
+  <p class="small">
+    Das Bild lässt sich anklicken und groß betrachten.
+  </p>
+
+</header>
+
+<main class="wrap">
+
+<section class="section">
+  <h2>Der eigentliche Spiegel</h2>
+
+  <p class="lead">
+    Das Video und Paradies 2.0 berühren teilweise dieselben
+    Grundfragen: Wer gestaltet den Zugang zu Ressourcen?
+    Wer kontrolliert technische Infrastruktur?
+    Wer trägt Verantwortung, wenn Systeme über Menschen entscheiden?
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Frage</th>
+          <th>Düstere Deutung</th>
+          <th>Paradies 2.0</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ressourcen</td>
+          <td>Zentrale Macht könnte Land, Wasser,
+          Energie und Nahrung kontrollieren.</td>
+          <td>Zugang sichern und lokale Selbstständigkeit stärken.</td>
+        </tr>
+        <tr>
+          <td>Zahlungen</td>
+          <td>Digitale Systeme könnten zur Zugangssperre werden.</td>
+          <td>Digitale Möglichkeiten nutzen und Bargeld,
+          Ausweichwege sowie Teilhabe schützen.</td>
+        </tr>
+        <tr>
+          <td>Künstliche Intelligenz</td>
+          <td>Überwachung, Manipulation und Machtkonzentration.</td>
+          <td>Begrenzte Berechtigungen, nachvollziehbare
+          Entscheidungen und unabhängige Sicherheitsprüfungen.</td>
+        </tr>
+        <tr>
+          <td>Krisen</td>
+          <td>Ausnahmen könnten zu dauerhafter Kontrolle werden.</td>
+          <td>Vorsorge, Transparenz, demokratische Aufsicht
+          und gegenseitige Hilfe.</td>
+        </tr>
+        <tr>
+          <td>Zusammenhalt</td>
+          <td>Widerstand gegen ein kommendes Kontrollsystem.</td>
+          <td>Menschlichkeit, Gewissen, Wahrheit und Verantwortung.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Zwei Erzählrichtungen</h2>
+
+  <div class="columns">
+
+    <article class="panel dark">
+      <h3>Modell der Angst</h3>
+      <p class="flow">
+        Krise → Abhängigkeit → Zentralisierung
+        → Kontrolle → Gehorsam
+      </p>
+      <p class="small">
+        Technische Entwicklungen erscheinen vor allem
+        als Vorboten einer Bedrohung.
+      </p>
+    </article>
+
+    <article class="panel light">
+      <h3>Modell Paradies 2.0</h3>
+      <p class="flow">
+        Erkenntnis → Selbstständigkeit → Kooperation
+        → überprüfbare Regeln → Freiheit und Würde
+      </p>
+      <p class="small">
+        Risiken werden ernst genommen und in konkrete
+        Schutzregeln und gemeinschaftliche Lösungen übersetzt.
+      </p>
+    </article>
+
+  </div>
+
+  <div class="callout">
+    <strong>
+      In der Mitte kein Kampf.
+      Sondern ein Übergang durch Bewusstheit.
+    </strong>
+    <p>
+      Ein Spiegel zwischen zwei Modellen –
+      nicht die Behauptung, dass eine Zukunft bereits feststeht.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Warnung ernst nehmen, Schlussfolgerung prüfen</h2>
+
+  <div class="columns">
+    <article class="panel">
+      <h3>Was als Ausgangspunkt real ist</h3>
+      <ul>
+        <li>Agenda 21 ist ein UN-Aktionsprogramm für nachhaltige Entwicklung.</li>
+        <li>Der US-GENIUS-Act schafft einen gesetzlichen Rahmen
+        für Zahlungs-Stablecoins.</li>
+        <li>Digitale Zahlungssysteme können Transaktionen
+        dokumentieren und unter bestimmten Bedingungen beschränken.</li>
+        <li>KI-Sicherheit verlangt Tests und begrenzte Zugriffsrechte.</li>
+      </ul>
+    </article>
+
+    <article class="panel">
+      <h3>Was daraus nicht automatisch folgt</h3>
+      <ul>
+        <li>Agenda 21 beweist keinen geheimen Plan zur vollständigen Weltkontrolle.</li>
+        <li>Das Einfrieren einzelner Tokens beweist kein weltweites
+        System politischer Einkaufserlaubnisse.</li>
+        <li>Ein kontrollierter KI-Test beweist keinen
+        eigenständigen Übernahmeentschluss einer KI.</li>
+        <li>Biblische Prophezeiungen sind eine religiöse Deutung,
+        kein technischer Nachweis eines bestimmten Ablaufs.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Die Gegenprüfung wird praktisch</h2>
+
+  <p class="lead">
+    Gute Absichten reichen nicht. Eine menschenwürdige
+    Infrastruktur muss sich an überprüfbaren Schutzmechanismen messen lassen.
+  </p>
+
+  <div class="questions">
+    <div class="question">
+      Kann jemand ohne nachvollziehbaren Grund vom Zahlungsverkehr ausgeschlossen werden?
+    </div>
+    <div class="question">
+      Gibt es ein unabhängiges Einspruchs- und Korrekturverfahren?
+    </div>
+    <div class="question">
+      Bleiben Bargeld und alternative Zahlungswege erhalten?
+    </div>
+    <div class="question">
+      Werden persönliche Daten wirksam geschützt?
+    </div>
+    <div class="question">
+      Bleibt die Grundversorgung bei technischen Ausfällen möglich?
+    </div>
+    <div class="question">
+      Sind KI-Entscheidungen nachvollziehbar und unabhängig prüfbar?
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>
+      Analyse A → Gegenprüfung B
+      → unabhängige Prüfung → demokratische Entscheidung
+    </strong>
+    <p>
+      Verantwortung bleibt bei Menschen und legitimierten Institutionen.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Gewissen ist nicht delegierbar</h2>
+
+  <p>
+    Der Gedanke aus Apostelgeschichte 5,29 –
+    Gott mehr zu gehorchen als Menschen –
+    lässt sich auch ohne Endzeitangst als Gewissensfrage lesen:
+    Ein Mensch darf seine Verantwortung nicht vollständig
+    an eine Institution, einen Vorgesetzten,
+    eine Regierung oder eine Maschine abgeben.
+  </p>
+
+  <p>
+    Eine Funktion darf das Gewissen nicht ersetzen.
+    Und auch wer sich auf Liebe, Gott oder eine höhere
+    Erkenntnis beruft, muss Entscheidungen an Wahrheit,
+    Menschenwürde und ihren tatsächlichen Folgen prüfen lassen.
+  </p>
+</section>
+
+<section class="section">
+  <h2>Der konstruktive Gegenentwurf</h2>
+
+  <p class="lead">
+    Nicht die Technik verteufeln.
+    Nicht die Warnungen ignorieren.
+    Nicht auf einen Erlöser warten.
+    Sondern Infrastruktur so gestalten,
+    dass Macht begrenzt, Würde geschützt
+    und Selbstbestimmung praktisch möglich wird.
+  </p>
+
+  <div class="callout">
+    <strong>Nicht Angst als Betriebssystem.</strong>
+    <strong>Bewusstheit als Orientierung.</strong>
+    <strong>Liebe als Ausgangsvertrauen.</strong>
+    <strong>Wahrheit als Gegenprüfung.</strong>
+    <strong>Würde als Grenze.</strong>
+    <p class="gold">SO IST ES. ❤</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  PARADIES 2.0 · Ein Spiegel zwischen Angst und Bewusstheit
+  <br>
+  <span class="small">
+    Ein Denk- und Gestaltungsmodell – keine Vorhersage und kein Dogma.
+  </span>
+</footer>
+
+<div class="modal" id="modal" aria-label="Bildansicht">
+  <span class="close">×</span>
+  <img id="modalImage" alt="Großansicht Paradies 2.0">
+</div>
+
+<script>
+const modal = document.getElementById("modal");
+const main = document.getElementById("mainImage");
+const enlarged = document.getElementById("modalImage");
+
+main.addEventListener("click", () => {
+  enlarged.src = main.src;
+  modal.classList.add("open");
+});
+
+modal.addEventListener("click", () => {
+  modal.classList.remove("open");
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    modal.classList.remove("open");
+  }
+});
+</script>
+
+</body>
+</html>
